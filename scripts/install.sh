@@ -26,6 +26,7 @@ WORKSPACE=""
 ASK_TOKEN=0
 ASSUME_YES=0
 UNINSTALL=0
+WITH_VEILLE=0
 
 say()  { printf '%s\n' "$*"; }
 ok()   { printf '  [ok] %s\n' "$*"; }
@@ -41,6 +42,7 @@ Usage : bash install.sh [options]
   --workspace DIR   Dossier où ranger ton profil et tes candidatures
                     (par défaut : ~/Documents/Postulo, ou ~/Postulo)
   --lba-token       Demande ton jeton La bonne alternance (saisie masquée)
+  --veille          Installe aussi la veille quotidienne (Python 3.10+, pipx ou uv)
   --from DIR        Utilise les fichiers de release déjà téléchargés dans DIR
   --version vX.Y.Z  Installe cette version au lieu de la dernière
   --yes             Ne pose aucune question (valeurs par défaut)
@@ -53,6 +55,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --workspace) WORKSPACE="${2:?--workspace attend un dossier}"; shift 2 ;;
     --lba-token) ASK_TOKEN=1; shift ;;
+    --veille) WITH_VEILLE=1; shift ;;
     --from) FROM_DIR="${2:?--from attend un dossier}"; shift 2 ;;
     --version) VERSION="${2:?--version attend une version}"; shift 2 ;;
     --yes|-y) ASSUME_YES=1; shift ;;
@@ -93,6 +96,12 @@ if [ "$UNINSTALL" = "1" ]; then
   rm -rf -- "$SKILL_DIR" && ok "skill supprimé"
   rm -rf -- "$DATA_DIR" && ok "extension supprimée"
   rm -f -- "$TOKEN_FILE" && ok "jeton supprimé"
+  if need postulo-veille; then
+    postulo-veille schedule remove >/dev/null 2>&1 || true
+    if need pipx && pipx uninstall postulo-veille >/dev/null 2>&1; then ok "veille supprimée"
+    elif need uv && uv tool uninstall postulo-veille >/dev/null 2>&1; then ok "veille supprimée"
+    else warn "veille : désinstalle-la avec pipx ou uv"; fi
+  fi
   say ""
   say "Tes candidatures et ton profil sont conservés dans ton dossier Postulo."
   say "Supprime ce dossier toi-même si tu veux tout effacer."
@@ -119,6 +128,7 @@ need sha256sum || need shasum || die "'sha256sum' ou 'shasum' est requis."
 WORK="$(mktemp -d)"
 trap 'rm -rf -- "$WORK"' EXIT
 FILES=(postulo.mcpb postulo-skill.zip)
+WHEEL=""
 
 if [ -z "$FROM_DIR" ]; then
   # Default to files sitting next to this script (manual download from Releases).
@@ -146,6 +156,18 @@ else
     curl -fsSL --proto '=https' --tlsv1.2 --retry 2 -o "$WORK/$f" "$BASE/$f" || die "téléchargement impossible : $BASE/$f"
   done
   ok "release téléchargée depuis github.com/$REPO"
+fi
+
+if [ "$WITH_VEILLE" = "1" ]; then
+  WHEEL="$(awk '$2 ~ /^\*?postulo_veille-[0-9.]+-py3-none-any\.whl$/ {sub(/^\*/, "", $2); print $2; exit}' "$WORK/SHA256SUMS.txt")"
+  [ -n "$WHEEL" ] || die "cette version de Postulo ne contient pas la veille (fichier .whl absent)."
+  if [ -n "$FROM_DIR" ]; then
+    [ -f "$FROM_DIR/$WHEEL" ] || die "$WHEEL introuvable dans $FROM_DIR"
+    cp -- "$FROM_DIR/$WHEEL" "$WORK/$WHEEL"
+  else
+    curl -fsSL --proto '=https' --tlsv1.2 --retry 2 -o "$WORK/$WHEEL" "$BASE/$WHEEL" || die "téléchargement impossible : $BASE/$WHEEL"
+  fi
+  FILES+=("$WHEEL")
 fi
 
 sha256_check "$WORK" "${FILES[@]}"
@@ -226,6 +248,27 @@ if POSTULO_WORKSPACE="$WORKSPACE" node -e '
   ok "le serveur démarre et expose ses outils"
 else
   die "le serveur ne répond pas correctement. Vérifie ta version de Node.js."
+fi
+
+# ---------- Optional daily watch ----------
+if [ "$WITH_VEILLE" = "1" ]; then
+  need python3 || die "la veille demande Python 3.10 ou plus."
+  python3 -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)' || die "la veille demande Python 3.10 ou plus."
+  if need pipx; then
+    pipx install --force "$WORK/$WHEEL" >/dev/null || die "installation de la veille impossible (pipx)."
+  elif need uv; then
+    uv tool install --force "$WORK/$WHEEL" >/dev/null || die "installation de la veille impossible (uv)."
+  else
+    die "installe d'abord pipx (exemple : sudo apt install pipx) ou uv, puis relance avec --veille."
+  fi
+  need postulo-veille || die "postulo-veille installé mais introuvable : lance 'pipx ensurepath' puis ouvre un nouveau terminal."
+  ok "veille quotidienne installée"
+  if [ "$ASSUME_YES" = "0" ] && [ -t 0 ]; then
+    say ""
+    postulo-veille init --workspace "$WORKSPACE" || warn "configuration de la veille interrompue : relance 'postulo-veille init'"
+  else
+    say "  Configure-la ensuite avec : postulo-veille init"
+  fi
 fi
 
 cat <<EOF

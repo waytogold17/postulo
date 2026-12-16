@@ -1,6 +1,6 @@
 {
   "name": "postulo-extension",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Postulo MCP server: profile, job offers, tailored application documents and tracking",
   "type": "module",
   "main": "server/index.js",

@@ -30,6 +30,7 @@ Si les outils `postulo_*` sont présents, utilise-les :
 | `postulo_profil_enregistrer` | Après l'onboarding, et dès que l'utilisateur ajoute ou corrige une info |
 | `postulo_offre_lire_lien` | L'utilisateur donne un lien d'offre |
 | `postulo_offres_alternance_chercher` | Il veut qu'on lui trouve des offres d'alternance |
+| `postulo_veille_lire` | Ses offres du jour, ou « l'offre n°3 de la veille » (voir `references/veille.md`) |
 | `postulo_dossier_generer` | Produire les fichiers Word (CV, lettre, préparation) |
 | `postulo_suivi` | Noter une candidature envoyée, une relance, un entretien, ou faire le point |
 
@@ -48,6 +49,7 @@ Si le profil existe, salue la personne par son prénom et demande ce qu'elle veu
 - **Texte collé** : utilise-le directement.
 - **Lien** : `postulo_offre_lire_lien`. Si le site bloque, demande de copier-coller le texte (c'est fréquent avec LinkedIn et Indeed, ce n'est pas un bug).
 - **"Trouve-moi des offres"** : voir `references/recherche-offres.md`.
+- **Offre de la veille** (« l'offre n°3 ») : `postulo_veille_lire` avec le numéro, voir `references/veille.md`.
 
 ### 3. Analyser l'offre et le match
 Suis `references/analyse-offre.md`. Montre à l'utilisateur un résumé court :

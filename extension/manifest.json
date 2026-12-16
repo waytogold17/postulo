@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "postulo",
   "display_name": "Postulo - Assistant candidatures",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "CV adapté, lettre de motivation personnelle et fiche de préparation d'entretien pour chaque offre.",
   "long_description": "Postulo transforme Claude en assistant de candidature. Il garde ton profil en local, lit les offres (lien ou texte), cherche des offres d'alternance via l'API publique La bonne alternance, génère pour chaque offre un CV adapté, une lettre de motivation qui te ressemble et une fiche de préparation d'entretien au format Word, puis suit tes candidatures. Tes données restent sur ton ordinateur. A utiliser avec le skill Postulo.",
   "author": {
@@ -21,7 +21,9 @@
     "entry_point": "server/index.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/server/index.js"],
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
       "env": {
         "POSTULO_WORKSPACE": "${user_config.workspace}",
         "LBA_TOKEN": "${user_config.lba_token}"
@@ -29,14 +31,44 @@
     }
   },
   "tools": [
-    { "name": "postulo_profil_lire", "description": "Lire le profil candidat enregistré localement" },
-    { "name": "postulo_profil_enregistrer", "description": "Enregistrer ou mettre à jour le profil candidat" },
-    { "name": "postulo_offre_lire_lien", "description": "Extraire le texte d'une offre depuis un lien" },
-    { "name": "postulo_offres_alternance_chercher", "description": "Chercher des offres d'alternance (La bonne alternance)" },
-    { "name": "postulo_dossier_generer", "description": "Générer CV, lettre et préparation d'entretien en Word" },
-    { "name": "postulo_suivi", "description": "Suivre l'avancement des candidatures" }
+    {
+      "name": "postulo_profil_lire",
+      "description": "Lire le profil candidat enregistré localement"
+    },
+    {
+      "name": "postulo_profil_enregistrer",
+      "description": "Enregistrer ou mettre à jour le profil candidat"
+    },
+    {
+      "name": "postulo_offre_lire_lien",
+      "description": "Extraire le texte d'une offre depuis un lien"
+    },
+    {
+      "name": "postulo_offres_alternance_chercher",
+      "description": "Chercher des offres d'alternance (La bonne alternance)"
+    },
+    {
+      "name": "postulo_veille_lire",
+      "description": "Lire les offres classées par la veille quotidienne"
+    },
+    {
+      "name": "postulo_dossier_generer",
+      "description": "Générer CV, lettre et préparation d'entretien en Word"
+    },
+    {
+      "name": "postulo_suivi",
+      "description": "Suivre l'avancement des candidatures"
+    }
   ],
-  "keywords": ["emploi", "cv", "lettre de motivation", "alternance", "stage", "candidature", "entretien"],
+  "keywords": [
+    "emploi",
+    "cv",
+    "lettre de motivation",
+    "alternance",
+    "stage",
+    "candidature",
+    "entretien"
+  ],
   "license": "MIT",
   "user_config": {
     "workspace": {
@@ -56,7 +88,12 @@
   },
   "compatibility": {
     "claude_desktop": ">=0.10.0",
-    "platforms": ["darwin", "win32"],
-    "runtimes": { "node": ">=18.0.0" }
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
   }
 }

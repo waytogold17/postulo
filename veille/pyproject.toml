@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "postulo-veille"
+version = "0.3.0"
+description = "Postulo daily job watch: official sources, deterministic ranking, local digest"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Joseph Gomez" }]
+dependencies = []
+
+[project.optional-dependencies]
+# Opt-in, personal use only: see README section on JobSpy before enabling.
+jobspy = ["python-jobspy>=1.1.80"]
+
+[project.scripts]
+postulo-veille = "postulo_veille.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["postulo_veille*"]

@@ -52,14 +52,17 @@ jobs:
           mkdir -p dist
           (cd extension && npx -y @anthropic-ai/mcpb@2.1.2 pack . ../dist/postulo.mcpb)
           (cd skill && zip -qr ../dist/postulo-skill.zip postulo)
+          python3 -m pip wheel --no-deps -w dist ./veille
           cp scripts/install.sh dist/
-          (cd dist && sha256sum postulo.mcpb postulo-skill.zip install.sh > SHA256SUMS.txt)
+          (cd dist && sha256sum postulo.mcpb postulo-skill.zip install.sh postulo_veille-*.whl > SHA256SUMS.txt)
       - name: Install Claude Code CLI (no sign-in needed to register servers)
         run: npm install -g @anthropic-ai/claude-code@2.1.350
       - name: Install, check, tamper, uninstall
         run: |
           mkdir -p ~/Documents
-          bash dist/install.sh --yes
+          bash dist/install.sh --yes --veille
+          postulo-veille --version
+          postulo-veille schedule install --dry-run | grep -q "OnCalendar"
           claude mcp get postulo | grep -q "POSTULO_WORKSPACE=$HOME/Documents/Postulo"
           test -f ~/.claude/skills/postulo/SKILL.md
           cp -r dist bad && printf x >> bad/postulo-skill.zip
@@ -67,3 +70,18 @@ jobs:
           bash dist/install.sh --uninstall
           if claude mcp get postulo; then echo "server still registered"; exit 1; fi
           test ! -e ~/.claude/skills/postulo
+          if command -v postulo-veille; then echo "watch module still installed"; exit 1; fi
+
+  veille:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: cd veille && python -m unittest discover -s tests -v

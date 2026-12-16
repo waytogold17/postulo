@@ -61,6 +61,24 @@ Sans jeton, tout le reste fonctionne : tu colles simplement les liens ou les tex
 3. **Relis toujours** avant d'envoyer. Si Claude a écrit quelque chose qui n'est pas dans ton profil (un chiffre, un logiciel), il te le signale et te demande si c'est vrai.
 4. Dis-lui quand tu as envoyé une candidature : il te rappellera de relancer.
 
+## Veille quotidienne (optionnelle)
+
+Chaque matin, Postulo peut chercher des offres pour toi, les classer par rapport à ton profil et te préparer une liste de 10 à 20 offres avec, pour chacune, **pourquoi** elle te correspond. Tu demandes ensuite à Claude : *« prépare le dossier pour l'offre n°3 de la veille »*.
+
+- **Sources officielles** : La bonne alternance (jeton gratuit) et France Travail (identifiants gratuits sur [francetravail.io](https://francetravail.io)).
+- **Classement sans IA** : métier, compétences, contrat, lieu, fraîcheur. Chaque point est expliqué. Les offres déjà vues passent après les nouvelles.
+- **Tout reste chez toi** : dans `Postulo/Veille/` (liste lisible) et `Postulo/.data/veille/`. Les emails et téléphones des recruteurs sont retirés.
+
+Il faut Python 3.10 ou plus, et `pipx` ou `uv`.
+
+- **Linux / Mac en terminal** : `bash install.sh --veille`, puis suis les questions.
+- **Windows / Mac avec Claude Desktop** : `pipx install postulo_veille-<version>-py3-none-any.whl` (fichier de la release), puis `postulo-veille init`.
+
+Ensuite : `postulo-veille secrets lba` (et/ou `secrets france-travail`), `postulo-veille run` pour tester, `postulo-veille schedule install` pour l'avoir chaque jour à 8 h 30.
+
+### À propos d'Indeed (JobSpy)
+Une source Indeed existe en option, désactivée par défaut. Elle passe par la bibliothèque JobSpy et collecte automatiquement des offres, ce que les conditions d'utilisation d'Indeed peuvent interdire. Postulo la bride en dur (Indeed seul, 30 offres par recherche, 3 recherches maximum, 1 passage par jour, aucun proxy, aucune donnée de recruteur conservée). Pour l'activer, il faut l'installer (`pipx inject postulo-veille python-jobspy`) et confirmer dans `postulo-veille init`. Usage strictement personnel : tu en restes responsable. Postulo n'intègre ni LinkedIn, ni Google, ni Glassdoor, et retirera toute source à la demande du site concerné.
+
 ## Sécurité : 4 réflexes
 
 1. **Télécharge Postulo uniquement depuis la page [Releases](../../releases) de ce dépôt.** Toute autre source peut être une copie piégée. Les empreintes `SHA256SUMS.txt` permettent de vérifier les fichiers.
@@ -88,6 +106,7 @@ Détails techniques et signalement de failles : [SECURITY.md](SECURITY.md).
 skill/postulo/          Skill (instructions + références)
 extension/              Serveur MCP Node.js, empaqueté en .mcpb
 scripts/install.sh      Installation pour Claude Code (Linux, Mac)
+veille/                 Veille quotidienne (Python, bibliothèque standard uniquement)
   server/index.js       Outils exposés à Claude
   server/lib/           Stockage local, offres, génération Word, contrôle de fidélité
   test/                 Test de bout en bout avec un profil fictif
