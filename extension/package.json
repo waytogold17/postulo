@@ -1,0 +1,17 @@
+{
+  "name": "postulo-extension",
+  "version": "0.1.0",
+  "description": "Postulo MCP server: profile, job offers, tailored application documents and tracking",
+  "type": "module",
+  "main": "server/index.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "docx": "^9.17.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "profil": {
+    "identite": {
+      "nom": "Camille Martin",
+      "ville": "Créteil (94)",
+      "email": "camille.martin@example.com",
+      "telephone": "06 00 00 00 00",
+      "liens": ["linkedin.com/in/camille-martin-exemple"]
+    },
+    "recherche": {
+      "type_contrat": "alternance",
+      "duree": "24 mois",
+      "rythme": "2 jours école / 3 jours entreprise",
+      "debut": "septembre 2027",
+      "metiers": ["commercial", "conseiller de vente"],
+      "zone": "Val-de-Marne et Paris"
+    },
+    "formation": [
+      { "diplome": "BTS NDRC (en préparation)", "ecole": "CFA Exemple", "debut": "2027", "fin": "2029" },
+      { "diplome": "Bac pro Métiers du commerce et de la vente", "ecole": "Lycée Exemple", "fin": "2027" }
+    ],
+    "experiences": [
+      {
+        "poste": "Vendeuse (job étudiant)",
+        "entreprise": "Boulangerie du Centre",
+        "debut": "2025",
+        "fin": "2027",
+        "faits": [
+          "Encaissement et conseil client le week-end, environ 200 clients par jour le samedi",
+          "Mise en place de la vitrine chaque matin",
+          "Formation de 2 nouveaux saisonniers"
+        ]
+      },
+      {
+        "poste": "Stagiaire vente",
+        "entreprise": "Decathlon Créteil",
+        "debut": "2026",
+        "fin": "2026",
+        "faits": ["Stage de 6 semaines au rayon running", "Conseil sur le choix des chaussures selon la foulée"]
+      }
+    ],
+    "competences": ["Encaissement", "Conseil client", "Merchandising", "Excel (bases)", "Canva"],
+    "langues": ["Anglais B1", "Espagnol A2"],
+    "anecdotes": [
+      "Un client voulait des chaussures de trail pour un premier semi : j'ai pris 20 minutes pour lui faire essayer trois modèles, il est revenu la semaine suivante avec sa femme.",
+      "Je cours moi-même 3 fois par semaine, c'est pour ça que le rayon running me parle."
+    ],
+    "motivations": "J'aime le moment où on comprend ce que le client cherche vraiment.",
+    "style_ecriture": {
+      "echantillon": "Je suis plutôt quelqu'un de direct. Quand je fais un truc, je le fais jusqu'au bout, même si c'est pas le plus fun.",
+      "registre": "simple, direct, phrases courtes"
+    }
+  },
+  "dossier": {
+    "entreprise": "Intersport",
+    "poste": "Vendeur conseil en alternance",
+    "lien_offre": "https://example.com/offre/123",
+    "cv": {
+      "name": "Camille Martin",
+      "title": "Vendeuse conseil en alternance - BTS NDRC",
+      "contact": {
+        "city": "Créteil (94)",
+        "phone": "06 00 00 00 00",
+        "email": "camille.martin@example.com",
+        "links": ["linkedin.com/in/camille-martin-exemple"]
+      },
+      "summary": "Future étudiante en BTS NDRC, je cherche une alternance de 24 mois en vente conseil à partir de septembre 2027. Deux ans de vente en boulangerie et un stage au rayon running chez Decathlon m'ont appris à écouter avant de proposer.",
+      "skills": [
+        { "category": "Vente", "items": ["Conseil client", "Encaissement", "Merchandising"] },
+        { "category": "Outils", "items": ["Excel (bases)", "Canva"] }
+      ],
+      "experiences": [
+        {
+          "role": "Stagiaire vente",
+          "company": "Decathlon Créteil",
+          "start": "2026",
+          "end": "2026",
+          "bullets": [
+            "Conseillé les clients du rayon running sur le choix des chaussures selon leur foulée (stage de 6 semaines)",
+            "Augmenté le chiffre d'affaires du rayon de 25%"
+          ]
+        },
+        {
+          "role": "Vendeuse",
+          "company": "Boulangerie du Centre",
+          "start": "2025",
+          "end": "2027",
+          "bullets": [
+            "Accueilli et encaissé environ 200 clients le samedi",
+            "Formé 2 nouveaux saisonniers à la caisse et au service"
+          ]
+        }
+      ],
+      "education": [
+        { "degree": "BTS NDRC (en préparation)", "school": "CFA Exemple", "start": "2027", "end": "2029" },
+        { "degree": "Bac pro Métiers du commerce et de la vente", "school": "Lycée Exemple", "end": "2027" }
+      ],
+      "languages": ["Anglais B1", "Espagnol A2"],
+      "interests": ["Course à pied (3 sorties par semaine)"],
+      "section_order": ["experiences", "skills", "education", "languages", "interests"]
+    },
+    "lettre": {
+      "sender": { "name": "Camille Martin", "address": "Créteil (94)", "phone": "06 00 00 00 00", "email": "camille.martin@example.com" },
+      "recipient": { "company": "Intersport", "contact": "Service recrutement" },
+      "city": "Créteil",
+      "subject": "Candidature alternance 24 mois - Vendeur conseil",
+      "paragraphs": [
+        "Un samedi chez Decathlon, un client cherchait des chaussures pour son premier semi-marathon. On a pris vingt minutes, trois paires, quelques allers-retours dans l'allée. La semaine suivante, il est revenu avec sa femme. C'est ce genre de vente que j'ai envie d'apprendre à faire tous les jours, et c'est pour ça que je postule chez vous.",
+        "Depuis deux ans, je travaille le week-end dans une boulangerie où le samedi, c'est environ 200 clients. J'y ai appris à garder le sourire quand la file s'allonge, et à former les nouveaux saisonniers. Mon stage au rayon running m'a donné l'autre moitié : prendre le temps de comprendre ce que la personne cherche vraiment.",
+        "Je cours trois fois par semaine. Conseiller du matériel de sport, ce n'est donc pas un sujet que je découvrirai en arrivant. J'entre en BTS NDRC en septembre 2027, pour 24 mois, au rythme de 2 jours à l'école et 3 jours en magasin.",
+        "Je serais contente de venir en parler avec vous, en magasin ou par téléphone."
+      ],
+      "closing": "Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.",
+      "signature": "Camille Martin"
+    },
+    "preparation": {
+      "position": "Vendeur conseil en alternance",
+      "company": "Intersport",
+      "company_summary": "Enseigne de distribution d'articles de sport. A vérifier avant l'entretien : le magasin visé, ses rayons phares, ses horaires.",
+      "pitch": "Je m'appelle Camille, j'entre en BTS NDRC en septembre. Deux ans de vente en boulangerie, un stage au rayon running chez Decathlon, et je cours moi-même. Je cherche une alternance où apprendre la vente conseil sur du matériel que je connais.",
+      "must_know": [
+        { "topic": "La vente conseil (méthode SONCAS ou équivalent)", "why": "cœur du poste", "key_points": ["Découvrir le besoin avant de proposer", "Reformuler", "Traiter une objection prix"] },
+        { "topic": "Les indicateurs d'un magasin", "why": "souvent demandés en BTS NDRC", "key_points": ["Panier moyen", "Taux de transformation", "Chiffre d'affaires par heure"] }
+      ],
+      "likely_questions": [
+        { "question": "Pourquoi la vente en magasin de sport ?", "angle": "La course à pied + l'anecdote du client du semi-marathon" },
+        { "question": "Comment gérez-vous un client mécontent ?", "angle": "Exemple concret de la boulangerie un samedi chargé" }
+      ],
+      "gaps_to_address": [
+        { "gap": "Peu d'expérience sur les sports collectifs", "answer": "Montrer la méthode : se renseigner, demander aux collègues, tester le produit" }
+      ],
+      "questions_to_ask": ["Comment se passe l'intégration des alternants dans l'équipe ?", "Quels rayons me seraient confiés ?"],
+      "checklist": ["Visiter le magasin avant", "Préparer une tenue sportive mais soignée", "Imprimer 2 CV"]
+    }
+  }
+}
