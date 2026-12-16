@@ -12,8 +12,10 @@ export function resolveWorkspace() {
   return path.join(os.homedir(), "Documents", "Postulo");
 }
 
-export async function ensureDir(dir) {
-  await fs.mkdir(dir, { recursive: true });
+const MAX_FILE_BYTES = 512 * 1024;
+
+export async function ensureDir(dir, mode = 0o755) {
+  await fs.mkdir(dir, { recursive: true, mode });
   return dir;
 }
 
@@ -27,9 +29,14 @@ async function readJson(file, fallback) {
 }
 
 async function writeJson(file, data) {
-  await ensureDir(path.dirname(file));
+  // Personal data: owner-only permissions on POSIX systems.
+  await ensureDir(path.dirname(file), 0o700);
+  const json = JSON.stringify(data, null, 2);
+  if (Buffer.byteLength(json) > MAX_FILE_BYTES) {
+    throw new Error("Données trop volumineuses : résume ou retire des éléments avant d'enregistrer.");
+  }
   const tmp = `${file}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(data, null, 2), "utf8");
+  await fs.writeFile(tmp, json, { encoding: "utf8", mode: 0o600 });
   await fs.rename(tmp, file);
 }
 
@@ -47,6 +54,9 @@ export class Store {
 
   async saveProfile(profile) {
     const current = (await this.getProfile()) || {};
+    for (const key of Object.keys(profile)) {
+      if (key === "__proto__" || key === "constructor" || key === "prototype") delete profile[key];
+    }
     const merged = {
       ...current,
       ...profile,

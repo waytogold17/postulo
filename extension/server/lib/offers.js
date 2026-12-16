@@ -1,6 +1,8 @@
 // Job offer retrieval: fetch a posting from a URL, or search
 // apprenticeship offers through the public La bonne alternance API.
 
+import { safeGet } from "./safefetch.js";
+
 const UA =
   "Mozilla/5.0 (compatible; Postulo/0.1; +https://github.com/waytogold17/postulo)";
 
@@ -17,32 +19,78 @@ function decodeEntities(s) {
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
 }
 
-export function htmlToText(html) {
-  // Prefer structured JobPosting data when the page exposes it.
-  const ld = [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)];
-  for (const m of ld) {
-    try {
-      const data = JSON.parse(m[1]);
-      const items = Array.isArray(data) ? data : data["@graph"] || [data];
-      const job = items.find((x) => x && x["@type"] === "JobPosting");
-      if (job) {
-        const org = job.hiringOrganization?.name || "";
-        const loc = job.jobLocation?.address?.addressLocality || "";
-        const desc = htmlToText(String(job.description || ""));
-        return [`Titre : ${job.title || ""}`, `Entreprise : ${org}`, `Lieu : ${loc}`, "", desc]
-          .join("\n")
-          .trim();
+const MAX_HTML = 1024 * 1024;
+
+// Linear-time removal of <tag>...</tag> blocks (no backtracking regex on
+// attacker-controlled input).
+function stripBlocks(html, tags) {
+  const lower = html.replace(/[A-Z]/g, (c) => c.toLowerCase());
+  let out = "";
+  let i = 0;
+  while (i < html.length) {
+    let next = -1;
+    let tag = "";
+    for (const t of tags) {
+      const k = lower.indexOf(`<${t}`, i);
+      if (k !== -1 && (next === -1 || k < next)) {
+        next = k;
+        tag = t;
       }
-    } catch {
-      // Ignore malformed JSON-LD blocks.
+    }
+    if (next === -1) {
+      out += html.slice(i);
+      break;
+    }
+    out += html.slice(i, next) + " ";
+    const close = lower.indexOf(`</${tag}`, next);
+    if (close === -1) break;
+    const gt = lower.indexOf(">", close);
+    i = gt === -1 ? html.length : gt + 1;
+  }
+  return out;
+}
+
+function extractJsonLd(html) {
+  const lower = html.replace(/[A-Z]/g, (c) => c.toLowerCase());
+  const blocks = [];
+  let i = 0;
+  while (blocks.length < 20) {
+    const k = lower.indexOf("application/ld+json", i);
+    if (k === -1) break;
+    const start = lower.indexOf(">", k);
+    const end = lower.indexOf("</script", start);
+    if (start === -1 || end === -1) break;
+    blocks.push(html.slice(start + 1, end));
+    i = end;
+  }
+  return blocks;
+}
+
+export function htmlToText(input, depth = 0) {
+  const html = String(input).slice(0, MAX_HTML);
+  // Prefer structured JobPosting data when the page exposes it.
+  if (depth === 0) {
+    for (const raw of extractJsonLd(html)) {
+      try {
+        const data = JSON.parse(raw);
+        const items = Array.isArray(data) ? data : data["@graph"] || [data];
+        const job = items.find((x) => x && x["@type"] === "JobPosting");
+        if (job) {
+          const org = job.hiringOrganization?.name || "";
+          const loc = job.jobLocation?.address?.addressLocality || "";
+          const desc = htmlToText(String(job.description || ""), 1);
+          return [`Titre : ${job.title || ""}`, `Entreprise : ${org}`, `Lieu : ${loc}`, "", desc].join("\n").trim();
+        }
+      } catch {
+        // Ignore malformed JSON-LD blocks.
+      }
     }
   }
-  const text = html
-    .replace(/<(script|style|noscript|svg|header|footer|nav)[\s\S]*?<\/\1>/gi, " ")
+  const text = stripBlocks(html, ["script", "style", "noscript", "svg", "header", "footer", "nav"])
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/(p|div|li|h[1-6]|tr|section)>/gi, "\n")
     .replace(/<li[^>]*>/gi, "- ")
-    .replace(/<[^>]+>/g, " ");
+    .replace(/<[^>]*>/g, " ");
   return decodeEntities(text)
     .split("\n")
     .map((l) => l.replace(/\s+/g, " ").trim())
@@ -51,26 +99,13 @@ export function htmlToText(html) {
 }
 
 export async function fetchOffer(url) {
-  let parsed;
-  try {
-    parsed = new URL(url);
-  } catch {
-    throw new Error("Lien invalide.");
-  }
-  if (!/^https?:$/.test(parsed.protocol)) throw new Error("Seuls les liens http(s) sont acceptés.");
-
-  const res = await fetch(parsed, {
-    headers: { "User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9" },
-    redirect: "follow",
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!res.ok) {
+  const res = await safeGet(url, { "User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9", Accept: "text/html,text/plain" });
+  if (res.status < 200 || res.status >= 300) {
     throw new Error(
       `Le site a refusé la lecture (HTTP ${res.status}). Demande à l'utilisateur de copier-coller le texte de l'offre.`
     );
   }
-  const html = await res.text();
-  const text = htmlToText(html).slice(0, 20000);
+  const text = htmlToText(res.body).slice(0, 20000);
   if (text.length < 300) {
     throw new Error(
       "La page ne contient presque pas de texte lisible (site dynamique ou protégé). Demande à l'utilisateur de copier-coller le texte de l'offre."

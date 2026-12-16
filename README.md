@@ -42,6 +42,15 @@ Sans jeton, tout le reste fonctionne : tu colles simplement les liens ou les tex
 3. **Relis toujours** avant d'envoyer. Si Claude a écrit quelque chose qui n'est pas dans ton profil (un chiffre, un logiciel), il te le signale et te demande si c'est vrai.
 4. Dis-lui quand tu as envoyé une candidature : il te rappellera de relancer.
 
+## Sécurité : 4 réflexes
+
+1. **Télécharge Postulo uniquement depuis la page [Releases](../../releases) de ce dépôt.** Toute autre source peut être une copie piégée. Les empreintes `SHA256SUMS.txt` permettent de vérifier les fichiers.
+2. **Laisse Claude te demander l'autorisation** avant d'ouvrir un lien (ne coche pas "toujours autoriser" pour *Lire une offre depuis un lien*) et vérifie que le lien est bien celui que tu as donné.
+3. **Une offre qui demande de l'argent, une pièce d'identité ou un RIB avant l'entretien est une arnaque.** Postulo te le signalera, mais garde l'œil ouvert.
+4. Si ton dossier `Documents` est synchronisé (OneDrive, iCloud), ton profil l'est aussi. Choisis un autre dossier à l'installation si tu préfères.
+
+Détails techniques et signalement de failles : [SECURITY.md](SECURITY.md).
+
 ## Questions fréquentes
 
 **C'est payant ?** Postulo est gratuit et open source. Il utilise ton compte Claude.

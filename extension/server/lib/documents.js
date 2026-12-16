@@ -95,7 +95,15 @@ function dateRange(start, end) {
 }
 
 function linkRun(url) {
-  const href = /^https?:\/\//.test(url) ? url : `https://${url}`;
+  // Only http(s) links become clickable; anything else stays plain text.
+  let href;
+  try {
+    const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(url) ? url : `https://${url}`);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return run(url, { color: MUTED });
+    href = u.toString();
+  } catch {
+    return run(url, { color: MUTED });
+  }
   return new ExternalHyperlink({
     link: href,
     children: [run(url, { color: ACCENT })],

