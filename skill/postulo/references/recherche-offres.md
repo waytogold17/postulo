@@ -3,7 +3,10 @@
 ## Alternance : API La bonne alternance
 `postulo_offres_alternance_chercher` interroge le service public La bonne alternance, qui regroupe ses propres offres et celles de France Travail et de partenaires.
 
-- Il faut un jeton gratuit. S'il manque, l'outil le dit : explique simplement comment l'obtenir (créer un compte sur api.apprentissage.beta.gouv.fr, copier le jeton dans les réglages de l'extension Postulo dans Claude Desktop), et propose en attendant de coller des offres trouvées sur les sites habituels.
+- Il faut un jeton gratuit. S'il manque, l'outil le dit : explique simplement comment l'obtenir (créer un compte sur api.apprentissage.beta.gouv.fr), puis où le mettre :
+  - Claude Desktop : réglages de l'extension Postulo ;
+  - Claude Code (Linux) : relancer `bash install.sh --lba-token` dans le dossier de téléchargement, qui le demande en saisie masquée. Ne demande jamais à l'utilisateur de coller son jeton dans la conversation.
+  En attendant, propose de coller des offres trouvées sur les sites habituels.
 - L'API est réservée aux usages non commerciaux : ne jamais proposer de revendre ou de facturer ces données.
 - Les métiers se passent en **codes ROME**. Déduis le ou les codes à partir du métier visé. Si tu n'es pas sûr d'un code, dis-le et demande à l'utilisateur de vérifier sur la fiche métier de France Travail, ou de coller une offre qui l'intéresse (elle indique souvent le métier).
 - Filtre géographique : `departements` (ex : ["75","93","94"]) ou `latitude`/`longitude` + `radius_km`.

@@ -139,7 +139,7 @@ function compactJob(j) {
 export async function searchApprenticeships(token, params) {
   if (!token || token.includes("${")) {
     throw new Error(
-      "Aucun jeton La bonne alternance configuré. Il est gratuit : créer un compte sur https://api.apprentissage.beta.gouv.fr puis coller le jeton dans les réglages de l'extension Postulo. En attendant, l'utilisateur peut coller des liens ou des textes d'offres."
+      "Aucun jeton La bonne alternance configuré. Il est gratuit : créer un compte sur https://api.apprentissage.beta.gouv.fr puis le coller dans les réglages de l'extension Postulo (Claude Desktop) ou relancer install.sh avec --lba-token (Linux). En attendant, l'utilisateur peut coller des liens ou des textes d'offres."
     );
   }
   const qs = new URLSearchParams();
