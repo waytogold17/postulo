@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "postulo",
   "display_name": "Postulo - Assistant candidatures",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "CV adapté, lettre de motivation personnelle et fiche de préparation d'entretien pour chaque offre.",
   "long_description": "Postulo transforme Claude en assistant de candidature. Il garde ton profil en local, lit les offres (lien ou texte), cherche des offres d'alternance via l'API publique La bonne alternance, génère pour chaque offre un CV adapté, une lettre de motivation qui te ressemble et une fiche de préparation d'entretien au format Word, puis suit tes candidatures. Tes données restent sur ton ordinateur. A utiliser avec le skill Postulo.",
   "author": {

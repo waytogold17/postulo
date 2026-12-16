@@ -5,6 +5,7 @@
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -14,10 +15,22 @@ import { fetchOffer, searchApprenticeships } from "./lib/offers.js";
 import { buildLetter, buildPrep, buildResume, toBuffer } from "./lib/documents.js";
 import { findUnsupportedClaims } from "./lib/factcheck.js";
 
-const VERSION = "0.1.1";
+const VERSION = "0.2.0";
 const workspace = resolveWorkspace();
 const store = new Store(workspace);
-const lbaToken = process.env.LBA_TOKEN || "";
+
+// La bonne alternance token: from the host config (Claude Desktop), or from an
+// owner-only file (Claude Code on Linux), read at call time so it can be added later.
+async function readLbaToken() {
+  const fromEnv = (process.env.LBA_TOKEN || "").trim();
+  if (fromEnv && !fromEnv.includes("${")) return fromEnv;
+  const file = (process.env.POSTULO_LBA_TOKEN_FILE || "").trim() || path.join(os.homedir(), ".config", "postulo", "lba_token");
+  try {
+    return (await fs.readFile(file, "utf8")).trim();
+  } catch {
+    return "";
+  }
+}
 
 const server = new McpServer({ name: "postulo", version: VERSION });
 
@@ -257,7 +270,7 @@ server.registerTool(
   },
   async (args) => {
     try {
-      const res = await searchApprenticeships(lbaToken, args);
+      const res = await searchApprenticeships(await readLbaToken(), args);
       return ok(untrusted("l'API La bonne alternance (offres publiées par des tiers)", JSON.stringify(res, null, 2)));
     } catch (e) {
       return fail(e);

@@ -33,6 +33,8 @@ Si les outils `postulo_*` sont présents, utilise-les :
 | `postulo_dossier_generer` | Produire les fichiers Word (CV, lettre, préparation) |
 | `postulo_suivi` | Noter une candidature envoyée, une relance, un entretien, ou faire le point |
 
+Les outils sont les mêmes dans Claude Desktop (Windows, Mac) et dans Claude Code (Linux, ou Mac en terminal). Dans Claude Code, l'utilisateur est dans un terminal : garde des réponses courtes, sans tableaux larges, et donne toujours le chemin complet des fichiers créés.
+
 Sans l'extension (par exemple sur claude.ai dans le navigateur), fais le même travail : garde le profil dans la conversation, et produis les documents avec tes propres moyens (fichier Word ou document). Propose une fois d'installer l'extension pour garder le profil d'une session à l'autre.
 
 ## Déroulé

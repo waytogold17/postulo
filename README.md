@@ -18,7 +18,9 @@ Tes données restent sur ton ordinateur.
 ## Ce qu'il te faut
 
 - Un compte Claude (gratuit ou payant). Les abonnements payants donnent plus d'utilisation.
-- L'application **Claude Desktop** (Windows ou Mac) pour la version complète. Sur claude.ai dans le navigateur, seul le skill fonctionne (sans sauvegarde du profil ni recherche d'offres).
+- **Windows ou Mac** : l'application **Claude Desktop** (compte gratuit ou payant).
+- **Linux** : **Claude Code** (abonnement Claude payant, ou clé API), voir [Installation sous Linux](#installation-sous-linux).
+- Sur claude.ai dans le navigateur, seul le skill fonctionne (sans sauvegarde du profil ni recherche d'offres).
 
 ## Installation (5 minutes)
 
@@ -28,12 +30,27 @@ Tes données restent sur ton ordinateur.
 3. **Ajoute le skill** : dans Claude, va dans les réglages, rubrique des skills (Capacités), et importe `postulo-skill.zip`.
 4. **Lance-toi** : ouvre une nouvelle conversation et écris *"Je cherche une alternance, aide-moi"* ou *"Voici une offre : ..."*.
 
+## Installation sous Linux
+
+Claude Desktop n'existe pas sous Linux : Postulo s'installe dans **Claude Code**, l'assistant de Claude en terminal. Il faut un abonnement Claude payant (Pro, Max...) ou une clé API.
+
+1. Installe Claude Code et connecte-toi une fois en lançant `claude` (voir [code.claude.com](https://code.claude.com)). Il faut aussi Node.js 18 ou plus et `unzip`.
+2. Télécharge **`install.sh`**, **`postulo.mcpb`**, **`postulo-skill.zip`** et **`SHA256SUMS.txt`** depuis la dernière [Release](../../releases), dans un même dossier.
+3. Dans ce dossier :
+   ```bash
+   sha256sum -c SHA256SUMS.txt     # tout doit afficher OK
+   bash install.sh                 # ajoute --lba-token pour la recherche d'offres
+   ```
+4. Lance `claude` et écris *"Je cherche une alternance, aide-moi"*. Accepte les outils Postulo la première fois.
+
+Le script n'utilise jamais `sudo`, vérifie les empreintes avant d'installer, et range tout dans ton dossier personnel. Pour désinstaller : `bash install.sh --uninstall` (tes candidatures sont conservées). Ça marche aussi sur Mac, si tu préfères le terminal à Claude Desktop.
+
 ### Optionnel : recherche automatique d'offres d'alternance
 
 Postulo peut chercher des offres via le service public **La bonne alternance**. Il faut un jeton gratuit :
 1. Crée un compte sur [api.apprentissage.beta.gouv.fr](https://api.apprentissage.beta.gouv.fr).
 2. Copie ton jeton depuis ta page de profil.
-3. Dans Claude Desktop, ouvre les réglages de l'extension Postulo et colle-le dans *Jeton La bonne alternance*.
+3. Dans Claude Desktop, ouvre les réglages de l'extension Postulo et colle-le dans *Jeton La bonne alternance*. Sous Linux : `bash install.sh --lba-token`.
 
 Sans jeton, tout le reste fonctionne : tu colles simplement les liens ou les textes des offres que tu trouves.
 
@@ -70,6 +87,7 @@ Détails techniques et signalement de failles : [SECURITY.md](SECURITY.md).
 ```
 skill/postulo/          Skill (instructions + références)
 extension/              Serveur MCP Node.js, empaqueté en .mcpb
+scripts/install.sh      Installation pour Claude Code (Linux, Mac)
   server/index.js       Outils exposés à Claude
   server/lib/           Stockage local, offres, génération Word, contrôle de fidélité
   test/                 Test de bout en bout avec un profil fictif

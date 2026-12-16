@@ -34,3 +34,36 @@ jobs:
         with:
           languages: javascript
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+
+  install-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 20
+      - name: Lint installer
+        run: shellcheck -S warning scripts/install.sh
+      - name: Build release files locally
+        run: |
+          (cd extension && npm ci --omit=dev --ignore-scripts)
+          mkdir -p dist
+          (cd extension && npx -y @anthropic-ai/mcpb@2.1.2 pack . ../dist/postulo.mcpb)
+          (cd skill && zip -qr ../dist/postulo-skill.zip postulo)
+          cp scripts/install.sh dist/
+          (cd dist && sha256sum postulo.mcpb postulo-skill.zip install.sh > SHA256SUMS.txt)
+      - name: Install Claude Code CLI (no sign-in needed to register servers)
+        run: npm install -g @anthropic-ai/claude-code@2.1.350
+      - name: Install, check, tamper, uninstall
+        run: |
+          mkdir -p ~/Documents
+          bash dist/install.sh --yes
+          claude mcp get postulo | grep -q "POSTULO_WORKSPACE=$HOME/Documents/Postulo"
+          test -f ~/.claude/skills/postulo/SKILL.md
+          cp -r dist bad && printf x >> bad/postulo-skill.zip
+          if bash bad/install.sh --yes; then echo "tampered archive was accepted"; exit 1; fi
+          bash dist/install.sh --uninstall
+          if claude mcp get postulo; then echo "server still registered"; exit 1; fi
+          test ! -e ~/.claude/skills/postulo
