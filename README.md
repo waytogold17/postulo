@@ -1,5 +1,7 @@
 # Postulo
 
+[![ci](https://github.com/waytogold17/postulo/actions/workflows/ci.yml/badge.svg)](https://github.com/waytogold17/postulo/actions/workflows/ci.yml)
+
 **Un CV adapté, une lettre de motivation qui te ressemble et une fiche pour préparer l'entretien, pour chaque offre.**
 
 Postulo transforme Claude en assistant de candidature. Tu lui racontes ton parcours une seule fois, puis pour chaque offre (CDI, CDD, alternance, stage) il te prépare :
