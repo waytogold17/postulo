@@ -100,7 +100,7 @@ jobs:
         with:
           subject-path: "dist/postulo.mcpb, dist/postulo-skill.zip, dist/install.sh, dist/postulo_veille-*.whl"
       - name: Publish release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
         with:
           files: |
             dist/postulo.mcpb
