@@ -82,6 +82,15 @@ class TestParsing(unittest.TestCase):
         self.assertNotIn("@", scrub("écrire à jean.dupont@exemple.com"))
 
 
+class TestLbaWarnings(unittest.TestCase):
+    def test_zero_jobs_with_warnings_is_reported(self):
+        from unittest import mock
+        with mock.patch.object(lba, "request", return_value=(200, {"jobs": [], "warnings": [{"code": "ROME_INVALID"}]})):
+            with self.assertRaises(RuntimeError) as ctx:
+                lba.fetch({"search": {"romes": ["Z9999"]}}, {"lba_token": "t"})
+        self.assertIn("ROME_INVALID", str(ctx.exception))
+
+
 class TestScoring(unittest.TestCase):
     def test_relevant_offer_beats_irrelevant(self):
         cfg = cfg_for(Path(TMP) / "ws")
@@ -142,6 +151,7 @@ class TestPipeline(unittest.TestCase):
         d2 = json.loads(latest.read_text())
         self.assertTrue(d2["offres"][0]["already_seen"])
         self.assertIn("France Travail", res2["errors"])
+        self.assertIn("meilleurs_scores", res2["debug"])
 
 
 class TestSafety(unittest.TestCase):

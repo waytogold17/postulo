@@ -54,4 +54,9 @@ def fetch(cfg: dict, secrets: dict) -> list[Offer]:
     for d in search.get("departements", []):
         qs.append(("departements", d))
     _, payload = request("GET", f"{URL}?{urllib.parse.urlencode(qs)}", headers={"Authorization": f"Bearer {token}"})
-    return parse(payload)
+    offers = parse(payload)
+    warnings = payload.get("warnings") if isinstance(payload, dict) else None
+    if not offers and warnings:
+        # Surface API-side reasons (unknown ROME code, bad department...) instead of a silent zero.
+        raise RuntimeError("aucune offre, l'API signale : " + "; ".join(str(w)[:150] for w in warnings[:3]))
+    return offers

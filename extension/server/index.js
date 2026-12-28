@@ -15,7 +15,7 @@ import { fetchOffer, searchApprenticeships } from "./lib/offers.js";
 import { buildLetter, buildPrep, buildResume, toBuffer } from "./lib/documents.js";
 import { findUnsupportedClaims } from "./lib/factcheck.js";
 
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 const workspace = resolveWorkspace();
 const store = new Store(workspace);
 

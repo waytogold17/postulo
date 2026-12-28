@@ -39,4 +39,4 @@ Si la personne a déjà écrit une lettre ou un mail pro dont elle est contente,
 Nom, ville (pas besoin de l'adresse complète), email, téléphone, lien LinkedIn ou portfolio s'il existe. Rien d'autre.
 
 ## Fin de l'onboarding
-Fais un récapitulatif en 6 à 8 lignes, demande une validation, enregistre, puis propose : "On regarde une offre ? Tu peux me coller un lien ou un texte."
+Fais un récapitulatif en 6 à 8 lignes, demande une validation, enregistre (sans l'extension : crée le fichier de profil décrit dans `mode-web.md`), puis propose : "On regarde une offre ? Tu peux me coller un lien ou un texte."
