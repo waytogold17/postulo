@@ -10,7 +10,7 @@
     "test": "node test/security.mjs && node test/smoke.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "docx": "^9.17.0",
     "zod": "^4.6.7"
   }
