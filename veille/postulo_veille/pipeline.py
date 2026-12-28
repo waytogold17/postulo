@@ -115,4 +115,13 @@ def run(cfg: dict | None = None, *, fetchers: dict | None = None, today: dt.date
     md_path = ws / "Veille" / f"{day}.md"
     md_path.parent.mkdir(parents=True, exist_ok=True)
     md_path.write_text(render_markdown(day, top, stats), encoding="utf-8")
+    scores = [o.score for o in ranked]
+    stats["debug"] = {
+        "score_min": cfg.get("score_min", 30),
+        "au_dessus_du_minimum": len(kept),
+        "deja_vues": sum(1 for o in offers if o.already_seen),
+        "meilleurs_scores": scores[:5],
+        "profil_trouve": bool(profile),
+        "recherche": {k: cfg["search"].get(k) for k in ("type_contrat", "mots_cles", "romes", "departements", "ville")},
+    }
     return {"digest": str(md_path), "retenues": len(top), **stats}

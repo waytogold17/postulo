@@ -17,10 +17,17 @@ Tes données restent sur ton ordinateur.
 
 ## Ce qu'il te faut
 
-- Un compte Claude (gratuit ou payant). Les abonnements payants donnent plus d'utilisation.
-- **Windows ou Mac** : l'application **Claude Desktop** (compte gratuit ou payant).
-- **Linux** : **Claude Code** (abonnement Claude payant, ou clé API), voir [Installation sous Linux](#installation-sous-linux).
-- Sur claude.ai dans le navigateur, seul le skill fonctionne (sans sauvegarde du profil ni recherche d'offres).
+Postulo marche partout où il y a Claude, mais pas avec les mêmes fonctions :
+
+| Où tu utilises Claude | Compte | CV, lettre, prépa entretien | Profil gardé d'une fois sur l'autre | Suivi + veille quotidienne |
+|---|---|---|---|---|
+| **claude.ai** (navigateur) ou appli mobile | Gratuit ou payant | ✅ avec le skill seul | À la main : Claude te donne un fichier de profil à lui renvoyer | ❌ |
+| **Claude Desktop** (Windows, Mac) | Gratuit ou payant | ✅ | ✅ automatique | ✅ |
+| **Claude Code** (Linux, ou Mac en terminal) | Payant (Pro, Max) ou clé API | ✅ | ✅ automatique | ✅ |
+
+Sur claude.ai, l'extension `.mcpb` ne s'installe pas : n'ajoute que `postulo-skill.zip`. C'est normal que Claude ne trouve pas les « outils Postulo », il travaille alors en mode web.
+
+Avec un **compte gratuit**, compte une à deux candidatures complètes par jour avant d'atteindre la limite de messages.
 
 ## Installation (5 minutes)
 
@@ -48,8 +55,8 @@ Le script n'utilise jamais `sudo`, vérifie les empreintes avant d'installer, et
 ### Optionnel : recherche automatique d'offres d'alternance
 
 Postulo peut chercher des offres via le service public **La bonne alternance**. Il faut un jeton gratuit :
-1. Crée un compte sur [api.apprentissage.beta.gouv.fr](https://api.apprentissage.beta.gouv.fr).
-2. Copie ton jeton depuis ta page de profil.
+1. Crée un compte sur **[api.apprentissage.beta.gouv.fr](https://api.apprentissage.beta.gouv.fr)** (« Se connecter / S'inscrire »). Attention : ce n'est **pas** le site labonnealternance.apprentissage.beta.gouv.fr, qui est réservé aux recruteurs et aux CFA.
+2. Dans ton compte, génère une clé d'API et copie-la.
 3. Dans Claude Desktop, ouvre les réglages de l'extension Postulo et colle-le dans *Jeton La bonne alternance*. Sous Linux : `bash install.sh --lba-token`.
 
 Sans jeton, tout le reste fonctionne : tu colles simplement les liens ou les textes des offres que tu trouves.
@@ -74,7 +81,14 @@ Il faut Python 3.10 ou plus, et `pipx` ou `uv`.
 - **Linux / Mac en terminal** : `bash install.sh --veille`, puis suis les questions.
 - **Windows / Mac avec Claude Desktop** : `pipx install postulo_veille-<version>-py3-none-any.whl` (fichier de la release), puis `postulo-veille init`.
 
-Ensuite : `postulo-veille secrets lba` (et/ou `secrets france-travail`), `postulo-veille run` pour tester, `postulo-veille schedule install` pour l'avoir chaque jour à 8 h 30.
+Ensuite : `postulo-veille secrets lba` (et/ou `secrets france-travail`), `postulo-veille run` pour tester, `postulo-veille schedule install` pour l'avoir chaque jour à 8 h 30. `postulo-veille run --debug` détaille ce que chaque source a renvoyé.
+
+#### Identifiants France Travail, pas à pas
+1. Sur [francetravail.io](https://francetravail.io), crée un compte, puis *Mon espace > Créer une application*. Pour l'URL demandée, l'adresse de ce dépôt GitHub convient.
+2. **Abonne l'application à l'API « Offres d'emploi v2 »**, puis attends qu'elle soit active.
+3. Récupère l'**identifiant client** (il commence par `PAR_`) et la **clé secrète**, et saisis-les directement avec `postulo-veille secrets france-travail`, sans les enregistrer dans un fichier.
+
+En cas d'erreur `invalid_client` : France Travail refuse les identifiants (inversés, incomplets, clé régénérée ou application pas encore active). Régénère la clé secrète et ressaisis-la. Une erreur `invalid_scope` signifie que l'abonnement à l'API manque.
 
 ### À propos d'Indeed (JobSpy)
 Une source Indeed existe en option, désactivée par défaut. Elle passe par la bibliothèque JobSpy et collecte automatiquement des offres, ce que les conditions d'utilisation d'Indeed peuvent interdire. Postulo la bride en dur (Indeed seul, 30 offres par recherche, 3 recherches maximum, 1 passage par jour, aucun proxy, aucune donnée de recruteur conservée). Pour l'activer, il faut l'installer (`pipx inject postulo-veille python-jobspy`) et confirmer dans `postulo-veille init`. Usage strictement personnel : tu en restes responsable. Postulo n'intègre ni LinkedIn, ni Google, ni Glassdoor, et retirera toute source à la demande du site concerné.

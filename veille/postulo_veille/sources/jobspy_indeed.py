@@ -30,7 +30,10 @@ def fetch(cfg: dict, secrets: dict) -> list[Offer]:
     try:
         from jobspy import scrape_jobs  # type: ignore
     except ImportError:
-        raise RuntimeError("JobSpy n'est pas installé (option désactivée par défaut)") from None
+        raise RuntimeError(
+            "activée dans ta configuration mais JobSpy n'est pas installé : "
+            "pipx inject postulo-veille python-jobspy, ou désactive Indeed avec postulo-veille init"
+        ) from None
     search = cfg["search"]
     terms = (search.get("mots_cles") or [])[:MAX_TERMS]
     location = search.get("ville") or "France"

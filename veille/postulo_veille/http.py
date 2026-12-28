@@ -14,7 +14,7 @@ ALLOWED_HOSTS = {
 }
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT = 30
-UA = "Postulo-veille/0.3 (+https://github.com/waytogold17/postulo)"
+UA = "Postulo-veille/0.3.1 (+https://github.com/waytogold17/postulo)"
 
 
 class HttpError(Exception):

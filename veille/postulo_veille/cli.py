@@ -50,7 +50,10 @@ def cmd_init(args) -> int:
     s["mots_cles"] = split_list(ask("Métiers ou mots-clés, séparés par des virgules", ", ".join(s.get("mots_cles") or rech.get("metiers", []))))
     s["departements"] = split_list(ask("Départements (ex : 75, 93, 94)", ", ".join(s.get("departements", []))))
     s["ville"] = ask("Ville principale", s.get("ville", ""))
-    s["romes"] = split_list(ask("Codes ROME pour La bonne alternance (Claude peut t'aider à les trouver)", ", ".join(s.get("romes", []))))
+    print("\nLa bonne alternance cherche par codes ROME (ex : M1805 pour le développement informatique).")
+    print("Pour trouver les tiens : demande à Claude « quels codes ROME pour le métier de ... ? »,")
+    print("ou cherche ta fiche métier sur francetravail.fr. Laisse vide si tu n'utilises pas La bonne alternance.")
+    s["romes"] = split_list(ask("Codes ROME", ", ".join(s.get("romes", []))))
     s["exclure"] = split_list(ask("Mots à exclure des intitulés (ex : senior, commercial terrain)", ", ".join(s.get("exclure", []))))
     cfg["max_offres"] = int(ask("Nombre d'offres par jour (1 à 50)", str(cfg["max_offres"])) or 20)
     src = cfg["sources"]
@@ -98,8 +101,17 @@ def cmd_run(args) -> int:
     res = pipeline.run()
     if not args.quiet:
         print(f"{res['retenues']} offres retenues sur {res['total']}. Digest : {res['digest']}")
+        for src, n in res["by_source"].items():
+            print(f"  {src} : {n} offres reçues")
         for src, err in res["errors"].items():
             print(f"  source en erreur, {src} : {err}")
+        d = res["debug"]
+        if res["total"] and not res["retenues"]:
+            print(f"  aucune offre n'atteint le score minimum ({d['score_min']}). Meilleurs scores : {d['meilleurs_scores']}")
+        if not d["profil_trouve"]:
+            print("  profil Postulo introuvable : le classement n'utilise que tes mots-clés (fais l'onboarding avec Claude).")
+    if args.debug:
+        print(json.dumps(res["debug"], ensure_ascii=False, indent=2))
     return 0 if res["by_source"] or not res["errors"] else 1
 
 
@@ -138,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     s.set_defaults(func=cmd_init)
     s = sub.add_parser("run", help="lancer une veille maintenant")
     s.add_argument("--quiet", action="store_true")
+    s.add_argument("--debug", action="store_true", help="afficher le détail (sources, scores, recherche)")
     s.set_defaults(func=cmd_run)
     sub.add_parser("show", help="afficher la dernière veille").set_defaults(func=cmd_show)
     s = sub.add_parser("secrets", help="enregistrer un jeton ou des identifiants (saisie masquée)")
